@@ -1,0 +1,215 @@
+{
+  "activeMovieId": 7,
+  "movies": [
+    {
+      "id": 1,
+      "title": "Nevim",
+      "rating_sum": 1,
+      "rating_count": 1,
+      "video_url": ""
+    },
+    {
+      "id": 2,
+      "title": "nejaky film",
+      "rating_sum": 3,
+      "rating_count": 1,
+      "video_url": ""
+    },
+    {
+      "id": 3,
+      "title": "autobot",
+      "rating_sum": 0,
+      "rating_count": 0,
+      "video_url": ""
+    },
+    {
+      "id": 4,
+      "title": "chlebíček",
+      "rating_sum": 0,
+      "rating_count": 0,
+      "video_url": ""
+    },
+    {
+      "id": 5,
+      "title": "rohlik",
+      "rating_sum": 0,
+      "rating_count": 0,
+      "video_url": ""
+    },
+    {
+      "id": 6,
+      "title": "omamam",
+      "rating_sum": 1,
+      "rating_count": 1,
+      "video_url": ""
+    },
+    {
+      "id": 7,
+      "title": "tvl",
+      "rating_sum": 50,
+      "rating_count": 15,
+      "video_url": ""
+    },
+    {
+      "id": 8,
+      "title": "lalalal",
+      "rating_sum": 0,
+      "rating_count": 0,
+      "video_url": "https://www.youtube.com/results?search_query=lalalal+trailer"
+    },
+    {
+      "id": 9,
+      "title": "Titanic",
+      "rating_sum": 0,
+      "rating_count": 0,
+      "video_url": "https://www.youtube.com/results?search_query=Titanic+trailer"
+    },
+    {
+      "id": 10,
+      "title": "Avatar",
+      "rating_sum": 0,
+      "rating_count": 0,
+      "video_url": "https://www.youtube.com/results?search_query=Avatar+trailer"
+    },
+    {
+      "id": 11,
+      "title": "Avengers Endgame",
+      "rating_sum": 0,
+      "rating_count": 0,
+      "video_url": "https://www.youtube.com/results?search_query=Avengers+Endgame+trailer"
+    },
+    {
+      "id": 12,
+      "title": "Fight Club",
+      "rating_sum": 0,
+      "rating_count": 0,
+      "video_url": "https://www.youtube.com/results?search_query=Fight+Club+trailer"
+    },
+    {
+      "id": 13,
+      "title": "Goodfellas",
+      "rating_sum": 0,
+      "rating_count": 0,
+      "video_url": "https://www.youtube.com/results?search_query=Goodfellas+trailer"
+    },
+    {
+      "id": 14,
+      "title": "The Lord of the Rings",
+      "rating_sum": 0,
+      "rating_count": 0,
+      "video_url": "https://www.youtube.com/results?search_query=The+Lord+of+the+Rings+trailer"
+    },
+    {
+      "id": 15,
+      "title": "Jurassic Park",
+      "rating_sum": 0,
+      "rating_count": 0,
+      "video_url": "https://www.youtube.com/results?search_query=Jurassic+Park+trailer"
+    },
+    {
+      "id": 16,
+      "title": "Star Wars",
+      "rating_sum": 0,
+      "rating_count": 0,
+      "video_url": "https://www.youtube.com/results?search_query=Star+Wars+trailer"
+    },
+    {
+      "id": 17,
+      "title": "Back to the Future",
+      "rating_sum": 0,
+      "rating_count": 0,
+      "video_url": "https://www.youtube.com/results?search_query=Back+to+the+Future+trailer"
+    },
+    {
+      "id": 18,
+      "title": "Jaws",
+      "rating_sum": 0,
+      "rating_count": 0,
+      "video_url": "https://www.youtube.com/results?search_query=Jaws+trailer"
+    },
+    {
+      "id": 19,
+      "title": "E.T.",
+      "rating_sum": 0,
+      "rating_count": 0,
+      "video_url": "https://www.youtube.com/results?search_query=E.T.+the+Extra-Terrestrial+trailer"
+    },
+    {
+      "id": 20,
+      "title": "Schindler's List",
+      "rating_sum": 0,
+      "rating_count": 0,
+      "video_url": "https://www.youtube.com/results?search_query=Schindler%27s+List+trailer"
+    },
+    {
+      "id": 21,
+      "title": "The Silence of the Lambs",
+      "rating_sum": 0,
+      "rating_count": 0,
+      "video_url": "https://www.youtube.com/results?search_query=The+Silence+of+the+Lambs+trailer"
+    },
+    {
+      "id": 22,
+      "title": "Se7en",
+      "rating_sum": 0,
+      "rating_count": 0,
+      "video_url": "https://www.youtube.com/results?search_query=Se7en+trailer"
+    },
+    {
+      "id": 23,
+      "title": "The Social Network",
+      "rating_sum": 0,
+      "rating_count": 0,
+      "video_url": "https://www.youtube.com/results?search_query=The+Social+Network+trailer"
+    },
+    {
+      "id": 24,
+      "title": "Gladiator",
+      "rating_sum": 0,
+      "rating_count": 0,
+      "video_url": "https://www.youtube.com/results?search_query=Gladiator+trailer"
+    },
+    {
+      "id": 25,
+      "title": "The Green Mile",
+      "rating_sum": 0,
+      "rating_count": 0,
+      "video_url": "https://www.youtube.com/results?search_query=The+Green+Mile+trailer"
+    },
+    {
+      "id": 26,
+      "title": "Parasite",
+      "rating_sum": 0,
+      "rating_count": 0,
+      "video_url": "https://www.youtube.com/results?search_query=Parasite+trailer"
+    },
+    {
+      "id": 27,
+      "title": "Oppenheimer",
+      "rating_sum": 0,
+      "rating_count": 0,
+      "video_url": "https://www.youtube.com/results?search_query=Oppenheimer+trailer"
+    },
+    {
+      "id": 28,
+      "title": "Dune",
+      "rating_sum": 0,
+      "rating_count": 0,
+      "video_url": "https://www.youtube.com/results?search_query=Dune+trailer"
+    },
+    {
+      "id": 29,
+      "title": "The Wolf of Wall Street",
+      "rating_sum": 0,
+      "rating_count": 0,
+      "video_url": "https://www.youtube.com/results?search_query=The+Wolf+of+Wall+Street+trailer"
+    },
+    {
+      "id": 30,
+      "title": "Spirited Away",
+      "rating_sum": 0,
+      "rating_count": 0,
+      "video_url": "https://www.youtube.com/results?search_query=Spirited+Away+trailer"
+    }
+  ]
+}

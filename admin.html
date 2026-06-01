@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin – Hlasování</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: #f7f3ee;
+            color: #1a1a1a;
+            min-height: 100vh;
+        }
+
+        /* ── Login overlay ── */
+        #loginOverlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.35);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 100;
+            backdrop-filter: blur(4px);
+        }
+
+        .login-box {
+            background: #fff;
+            border-radius: 20px;
+            padding: 40px 36px;
+            width: min(400px, calc(100% - 40px));
+            box-shadow: 0 24px 60px rgba(0,0,0,0.15);
+            text-align: center;
+        }
+
+        .login-box .lock {
+            font-size: 36px;
+            margin-bottom: 16px;
+        }
+
+        .login-box h2 {
+            font-size: 22px;
+            font-weight: 800;
+            margin-bottom: 6px;
+        }
+
+        .login-box p {
+            font-size: 13px;
+            color: #999;
+            margin-bottom: 24px;
+        }
+
+        .login-box input {
+            width: 100%;
+            padding: 13px 16px;
+            border: 1.5px solid #e8e0d8;
+            border-radius: 10px;
+            font-size: 15px;
+            outline: none;
+            margin-bottom: 14px;
+            transition: border-color 0.2s;
+            color: #1a1a1a;
+            background: #faf8f5;
+        }
+
+        .login-box input:focus {
+            border-color: #b07c5a;
+            background: #fff;
+        }
+
+        .login-box .login-btn {
+            width: 100%;
+            padding: 13px;
+            background: #b07c5a;
+            color: #fff;
+            border: none;
+            border-radius: 10px;
+            font-size: 15px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background 0.2s;
+            font-family: inherit;
+        }
+
+        .login-box .login-btn:hover { background: #965f42; }
+
+        .login-error {
+            color: #c0392b;
+            font-size: 13px;
+            margin-top: 12px;
+            min-height: 18px;
+        }
+
+        /* ── Main layout ── */
+        .topbar {
+            background: #fff;
+            border-bottom: 1px solid #ede7df;
+            padding: 0 32px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 60px;
+        }
+
+        .topbar-title {
+            font-size: 17px;
+            font-weight: 800;
+            color: #1a1a1a;
+        }
+
+        .topbar-title span {
+            color: #b07c5a;
+        }
+
+        .topbar-right {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .conn-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #ccc;
+            display: inline-block;
+        }
+
+        .conn-dot.ok { background: #27ae60; }
+        .conn-dot.err { background: #e74c3c; }
+
+        .topbar a {
+            font-size: 13px;
+            color: #b07c5a;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .page {
+            max-width: 960px;
+            margin: 0 auto;
+            padding: 32px 24px;
+        }
+
+        /* ── Stat cards ── */
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+            margin-bottom: 28px;
+        }
+
+        .stat-card {
+            background: #fff;
+            border-radius: 14px;
+            padding: 20px 22px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+
+        .stat-card .stat-label {
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: #b07c5a;
+            margin-bottom: 8px;
+        }
+
+        .stat-card .stat-value {
+            font-size: 28px;
+            font-weight: 800;
+            color: #1a1a1a;
+            line-height: 1;
+        }
+
+        .stat-card .stat-sub {
+            font-size: 12px;
+            color: #aaa;
+            margin-top: 4px;
+        }
+
+        /* ── Active movie banner ── */
+        .active-banner {
+            background: #fff;
+            border-radius: 14px;
+            padding: 20px 24px;
+            margin-bottom: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+            border-left: 4px solid #b07c5a;
+        }
+
+        .active-info .active-label {
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: #b07c5a;
+            margin-bottom: 6px;
+        }
+
+        .active-info .active-title {
+            font-size: 22px;
+            font-weight: 800;
+            color: #1a1a1a;
+        }
+
+        .active-info .active-sub {
+            font-size: 13px;
+            color: #888;
+            margin-top: 4px;
+        }
+
+        .active-stars {
+            display: flex;
+            gap: 2px;
+            font-size: 20px;
+            color: #e0d0c0;
+        }
+
+        .active-stars .filled { color: #f4a245; }
+
+        .reset-btn {
+            background: #fdf0ee;
+            color: #c0392b;
+            border: 1.5px solid #f5c6c0;
+            border-radius: 10px;
+            padding: 10px 20px;
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+            font-family: inherit;
+            transition: all 0.2s;
+            white-space: nowrap;
+        }
+
+        .reset-btn:hover { background: #fce0dc; }
+
+        /* ── Toolbar ── */
+        .toolbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 14px;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .toolbar h2 {
+            font-size: 16px;
+            font-weight: 700;
+        }
+
+        .filter-tabs {
+            display: flex;
+            gap: 6px;
+        }
+
+        .tab {
+            padding: 7px 14px;
+            border-radius: 8px;
+            border: 1.5px solid #e8e0d8;
+            background: transparent;
+            font-size: 12px;
+            font-weight: 700;
+            color: #888;
+            cursor: pointer;
+            font-family: inherit;
+            transition: all 0.15s;
+        }
+
+        .tab.active {
+            background: #b07c5a;
+            border-color: #b07c5a;
+            color: #fff;
+        }
+
+        /* ── Movies list ── */
+        .movies-list {
+            background: #fff;
+            border-radius: 14px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+            overflow: hidden;
+        }
+
+        .movie-row {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            padding: 16px 20px;
+            border-bottom: 1px solid #f5f0ea;
+            transition: background 0.15s;
+        }
+
+        .movie-row:last-child { border-bottom: none; }
+        .movie-row:hover { background: #faf7f4; }
+
+        .movie-row.is-active {
+            background: #fdf8f5;
+        }
+
+        .movie-id {
+            font-size: 11px;
+            font-weight: 700;
+            color: #ccc;
+            width: 28px;
+            flex-shrink: 0;
+            text-align: right;
+        }
+
+        .movie-name {
+            flex: 1;
+            font-size: 15px;
+            font-weight: 600;
+            color: #1a1a1a;
+        }
+
+        .movie-stars {
+            display: flex;
+            gap: 2px;
+            font-size: 14px;
+            color: #e0d0c0;
+        }
+
+        .movie-stars .filled { color: #f4a245; }
+
+        .movie-score {
+            font-size: 13px;
+            font-weight: 700;
+            color: #555;
+            width: 52px;
+            text-align: right;
+        }
+
+        .movie-count {
+            font-size: 12px;
+            color: #bbb;
+            width: 60px;
+            text-align: right;
+        }
+
+        .set-btn {
+            padding: 7px 14px;
+            border-radius: 8px;
+            font-size: 12px;
+            font-weight: 700;
+            font-family: inherit;
+            cursor: pointer;
+            transition: all 0.15s;
+            white-space: nowrap;
+            border: 1.5px solid #e8e0d8;
+            background: transparent;
+            color: #888;
+            min-width: 72px;
+        }
+
+        .set-btn:hover { border-color: #b07c5a; color: #b07c5a; background: #fdf8f5; }
+
+        .set-btn.current {
+            background: #b07c5a;
+            border-color: #b07c5a;
+            color: #fff;
+            cursor: default;
+        }
+
+        .set-btn.current:hover { background: #b07c5a; color: #fff; }
+
+        .empty {
+            text-align: center;
+            padding: 40px;
+            color: #ccc;
+            font-size: 14px;
+        }
+
+        /* ── Toast ── */
+        .toast {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            padding: 14px 20px;
+            border-radius: 12px;
+            font-size: 14px;
+            font-weight: 600;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.12);
+            z-index: 200;
+            animation: slideUp 0.3s ease;
+            max-width: 300px;
+        }
+
+        .toast.success { background: #e8f8f0; color: #1a7a4a; border: 1px solid #b8e8cf; }
+        .toast.error   { background: #fdf0ee; color: #c0392b; border: 1px solid #f5c6c0; }
+
+        @keyframes slideUp {
+            from { transform: translateY(20px); opacity: 0; }
+            to   { transform: translateY(0);    opacity: 1; }
+        }
+
+        @media (max-width: 640px) {
+            .stats { grid-template-columns: 1fr 1fr; }
+            .topbar { padding: 0 16px; }
+            .page { padding: 20px 16px; }
+            .movie-stars, .movie-count { display: none; }
+            .active-banner { flex-wrap: wrap; }
+        }
+
+        @media (max-width: 400px) {
+            .stats { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- Login -->
+<div id="loginOverlay">
+    <div class="login-box">
+        <div class="lock">🔒</div>
+        <h2>Admin přístup</h2>
+        <p>Zadejte heslo pro správu hlasování</p>
+        <input id="passInput" type="password" placeholder="Heslo" autocomplete="off" />
+        <button class="login-btn" onclick="doLogin()">Přihlásit se</button>
+        <div class="login-error" id="loginError"></div>
+    </div>
+</div>
+
+<!-- App -->
+<div id="app" style="display:none;">
+    <div class="topbar">
+        <div class="topbar-title">Film<span>Admin</span></div>
+        <div class="topbar-right">
+            <span class="conn-dot" id="connDot"></span>
+            <a href="/">← Hlasování</a>
+        </div>
+    </div>
+
+    <div class="page">
+        <!-- Stats -->
+        <div class="stats">
+            <div class="stat-card">
+                <div class="stat-label">Aktivní film</div>
+                <div class="stat-value" id="statTitle" style="font-size:18px;line-height:1.3;">—</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">Průměrné hodnocení</div>
+                <div class="stat-value" id="statAvg">—</div>
+                <div class="stat-sub">z 5 hvězdiček</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">Počet hodnocení</div>
+                <div class="stat-value" id="statCount">0</div>
+                <div class="stat-sub">pro aktivní film</div>
+            </div>
+        </div>
+
+        <!-- Active banner -->
+        <div class="active-banner" id="activeBanner">
+            <div class="active-info">
+                <div class="active-label">Aktuálně aktivní</div>
+                <div class="active-title" id="bannerTitle">—</div>
+                <div class="active-sub" id="bannerSub"></div>
+            </div>
+            <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
+                <div class="active-stars" id="bannerStars">
+                    <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+                </div>
+                <button class="reset-btn" onclick="resetVotes()">Resetovat hodnocení</button>
+            </div>
+        </div>
+
+        <!-- Movie list -->
+        <div class="toolbar">
+            <h2>Všechny filmy</h2>
+            <div class="filter-tabs">
+                <button class="tab active" onclick="setFilter('all', this)">Všechny</button>
+                <button class="tab" onclick="setFilter('rated', this)">Ohodnocené</button>
+                <button class="tab" onclick="setFilter('top', this)">Nejlepší</button>
+            </div>
+        </div>
+
+        <div class="movies-list" id="moviesList">
+            <div class="empty">Načítám...</div>
+        </div>
+    </div>
+</div>
+
+<script>
+    const API = window.location.origin + '/api';
+    const PASSWORD = 'tajneheslo';
+    let movies = [];
+    let activeId = null;
+    let filter = 'all';
+
+    // Login
+    document.getElementById('passInput').addEventListener('keydown', e => {
+        if (e.key === 'Enter') doLogin();
+    });
+
+    function doLogin() {
+        const val = document.getElementById('passInput').value;
+        if (val === PASSWORD) {
+            document.getElementById('loginOverlay').style.display = 'none';
+            document.getElementById('app').style.display = 'block';
+            loadData();
+            setInterval(loadData, 3000);
+        } else {
+            const err = document.getElementById('loginError');
+            err.textContent = 'Špatné heslo, zkuste znovu.';
+            document.getElementById('passInput').value = '';
+            document.getElementById('passInput').focus();
+            setTimeout(() => err.textContent = '', 2500);
+        }
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+        document.getElementById('passInput').focus();
+    });
+
+    // Data
+    async function loadData() {
+        try {
+            const res = await fetch(`${API}/movies`);
+            if (!res.ok) throw new Error();
+            const data = await res.json();
+            movies = data.movies;
+            activeId = data.activeMovieId;
+            document.getElementById('connDot').className = 'conn-dot ok';
+            renderStats();
+            renderList();
+        } catch {
+            document.getElementById('connDot').className = 'conn-dot err';
+        }
+    }
+
+    function renderStats() {
+        const m = movies.find(x => x.id === activeId);
+        if (!m) return;
+        const avg = m.rating_count > 0 ? (m.rating_sum / m.rating_count) : 0;
+
+        document.getElementById('statTitle').textContent = m.title;
+        document.getElementById('statAvg').textContent = m.rating_count > 0 ? avg.toFixed(1) : '—';
+        document.getElementById('statCount').textContent = m.rating_count;
+        document.getElementById('bannerTitle').textContent = m.title;
+        document.getElementById('bannerSub').textContent = m.rating_count > 0
+            ? `Průměr: ${avg.toFixed(1)} / 5  ·  ${m.rating_count} hodnocení`
+            : 'Zatím žádná hodnocení';
+
+        const starSpans = document.querySelectorAll('#bannerStars span');
+        starSpans.forEach((s, i) => {
+            s.className = avg >= i + 1 ? 'filled' : (avg >= i + 0.5 ? 'half' : '');
+        });
+    }
+
+    function renderList() {
+        let list = [...movies];
+        if (filter === 'rated') list = list.filter(m => m.rating_count > 0);
+        if (filter === 'top') {
+            list = list.filter(m => m.rating_count > 0)
+                       .sort((a,b) => (b.rating_sum/b.rating_count) - (a.rating_sum/a.rating_count));
+        }
+
+        const el = document.getElementById('moviesList');
+        if (list.length === 0) {
+            el.innerHTML = '<div class="empty">Žádné filmy pro tento filtr</div>';
+            return;
+        }
+
+        el.innerHTML = list.map(m => {
+            const avg = m.rating_count > 0 ? m.rating_sum / m.rating_count : 0;
+            const isActive = m.id === activeId;
+            const stars = [1,2,3,4,5].map(i =>
+                `<span class="${avg >= i ? 'filled' : avg >= i - 0.5 ? 'half' : ''}">★</span>`
+            ).join('');
+
+            return `
+            <div class="movie-row ${isActive ? 'is-active' : ''}">
+                <div class="movie-id">#${m.id}</div>
+                <div class="movie-name">${esc(m.title)}</div>
+                <div class="movie-stars">${stars}</div>
+                <div class="movie-score">${m.rating_count > 0 ? avg.toFixed(1) + '/5' : '—'}</div>
+                <div class="movie-count">${m.rating_count} hlasů</div>
+                <button class="set-btn ${isActive ? 'current' : ''}"
+                    onclick="${isActive ? '' : `setActive(${m.id})`}"
+                    ${isActive ? 'disabled' : ''}>
+                    ${isActive ? '✓ Aktivní' : 'Nastavit'}
+                </button>
+            </div>`;
+        }).join('');
+    }
+
+    function setFilter(f, btn) {
+        filter = f;
+        document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+        btn.classList.add('active');
+        renderList();
+    }
+
+    async function setActive(id) {
+        try {
+            const res = await fetch(`${API}/admin/switch-movie`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ movieId: id })
+            });
+            if (!res.ok) throw new Error();
+            const data = await res.json();
+            toast(`Přepnuto na „${data.title}"`, 'success');
+            await loadData();
+        } catch {
+            toast('Nepodařilo se přepnout film', 'error');
+        }
+    }
+
+    async function resetVotes() {
+        const active = movies.find(m => m.id === activeId);
+        const name = active ? `„${active.title}"` : 'aktivní film';
+        if (!confirm(`Opravdu resetovat všechna hodnocení pro ${name}?`)) return;
+        try {
+            const res = await fetch(`${API}/admin/reset-votes`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' }
+            });
+            if (!res.ok) throw new Error();
+            toast('Hodnocení byla resetována', 'success');
+            await loadData();
+        } catch {
+            toast('Nepodařilo se resetovat', 'error');
+        }
+    }
+
+    function toast(msg, type) {
+        const el = document.createElement('div');
+        el.className = `toast ${type}`;
+        el.textContent = msg;
+        document.body.appendChild(el);
+        setTimeout(() => el.remove(), 3200);
+    }
+
+    function esc(str) {
+        return str.replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'}[c]));
+    }
+</script>
+</body>
+</html>
