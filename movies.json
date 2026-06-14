@@ -1,18 +1,18 @@
 {
-  "activeMovieId": 7,
+  "activeMovieId": 19,
   "movies": [
     {
       "id": 1,
       "title": "Nevim",
-      "rating_sum": 1,
-      "rating_count": 1,
+      "rating_sum": 0,
+      "rating_count": 0,
       "video_url": ""
     },
     {
       "id": 2,
       "title": "nejaky film",
-      "rating_sum": 3,
-      "rating_count": 1,
+      "rating_sum": 0,
+      "rating_count": 0,
       "video_url": ""
     },
     {
@@ -39,15 +39,15 @@
     {
       "id": 6,
       "title": "omamam",
-      "rating_sum": 1,
-      "rating_count": 1,
+      "rating_sum": 0,
+      "rating_count": 0,
       "video_url": ""
     },
     {
       "id": 7,
       "title": "tvl",
-      "rating_sum": 50,
-      "rating_count": 15,
+      "rating_sum": 0,
+      "rating_count": 0,
       "video_url": ""
     },
     {
@@ -130,8 +130,8 @@
     {
       "id": 19,
       "title": "E.T.",
-      "rating_sum": 0,
-      "rating_count": 0,
+      "rating_sum": 5,
+      "rating_count": 1,
       "video_url": "https://www.youtube.com/results?search_query=E.T.+the+Extra-Terrestrial+trailer"
     },
     {

@@ -65,7 +65,7 @@
             display: flex;
             justify-content: center;
             gap: 8px;
-            margin-bottom: 10px;
+            margin-bottom: 28px;
         }
 
         .star {
@@ -90,19 +90,6 @@
         .stars-row:hover .star:not(.hovered) {
             color: #e0d0c0;
             transform: none;
-        }
-
-        .star-hints {
-            display: flex;
-            justify-content: space-between;
-            padding: 0 4px;
-            margin-bottom: 28px;
-        }
-
-        .star-hints span {
-            font-size: 10px;
-            color: #ccc;
-            font-weight: 600;
         }
 
         .my-vote-line {
@@ -138,14 +125,6 @@
             border-top: 1px solid #f0e8e0;
         }
 
-        footer {
-            font-size: 12px;
-            color: #ccc;
-            margin-top: 24px;
-            padding-top: 20px;
-            border-top: 1px solid #f0e8e0;
-        }
-
         @media (max-width: 480px) {
             .card { padding: 36px 24px 28px; }
             .movie-title { font-size: 26px; }
@@ -170,18 +149,11 @@
         <span class="star" data-value="5">★</span>
     </div>
 
-    <div class="star-hints">
-        <span>Hrozné</span>
-        <span>Výborné</span>
-    </div>
-
     <div class="my-vote-line" id="myVoteLine"></div>
     <div class="change-hint" id="changeHint"></div>
 
     <div class="error-msg" id="errorMsg"></div>
     <div class="connection-error" id="connectionError">Nepodařilo se připojit k serveru</div>
-
-    <footer>Hlasování</footer>
 </div>
 
 <script>
@@ -224,6 +196,7 @@
         if (!currentMovie) return;
         const my = getMyRating(currentMovie.id);
         stars.forEach((s, i) => {
+            s.classList.remove('hovered');
             s.classList.toggle('selected', my !== null && i < my);
         });
     }
@@ -253,6 +226,11 @@
             const data = await res.json();
 
             const movieChanged = !currentMovie || currentMovie.id !== data.id;
+
+            if (movieChanged) {
+                stars.forEach(s => { s.classList.remove('hovered', 'selected'); });
+            }
+
             currentMovie = data;
 
             document.getElementById('movieTitle').textContent = data.title;
